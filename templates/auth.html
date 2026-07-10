@@ -1,51 +1,46 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン / 登録</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+    <!-- ログイン画面 -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% set bg_class = 'flash-error' if category == 'error' else 'flash-success' %}
+                    <div class="flash-message {{ bg_class }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-{% block title %}ログイン | Flask テンプレート{% endblock %}
-
-{% block content %}
-<div class="container">
-    <h1>🔐 ログイン機能サンプル</h1>
-
-    <div class="card-grid">
-        <!-- ユーザー登録フォーム -->
-        <div class="card">
-            <h2>新規登録</h2>
-            <form method="POST" action="{{ url_for('register') }}">
-                <div class="form-group">
-                    <label for="reg-username">ユーザー名</label>
-                    <input type="text" id="reg-username" name="username" required>
-                </div>
-                <div class="form-group">
-                    <label for="reg-password">パスワード</label>
-                    <input type="password" id="reg-password" name="password" required>
-                </div>
-                <button type="submit" class="btn">登録する</button>
+    <div class="auth-container">
+        <!-- すでに新規登録した人向け -->
+        <div class="auth-box">
+            <h2 class="login-title">ログイン</h2>
+            <form action="{{ url_for('login') }}" method="post" class="auth-form">
+                <input type="text" name="username" placeholder="ユーザー名" required class="auth-input">
+                <input type="password" name="password" placeholder="パスワード" required class="auth-input">
+                <button type="submit" class="auth-btn login-btn">ログインする</button>
             </form>
         </div>
 
-        <!-- ログインフォーム -->
-        <div class="card">
-            <h2>ログイン</h2>
-            <form method="POST" action="{{ url_for('login') }}">
-                <div class="form-group">
-                    <label for="login-username">ユーザー名</label>
-                    <input type="text" id="login-username" name="username" required>
-                </div>
-                <div class="form-group">
-                    <label for="login-password">パスワード</label>
-                    <input type="password" id="login-password" name="password" required>
-                </div>
-                <button type="submit" class="btn">ログインする</button>
+        <div class="auth-divider"></div>
+        <!-- 新規登録 -->
+        <div class="auth-box">
+            <h2 class="register-title">はじめての方</h2>
+            <form action="{{ url_for('register') }}" method="post" class="auth-form">
+                <input type="text" name="username" placeholder="好きなユーザー名" required class="auth-input">
+                <input type="password" name="password" placeholder="好きなパスワード" required class="auth-input">
+                <button type="submit" class="auth-btn register-btn">新規登録</button>
             </form>
         </div>
-    </div>
 
-    <!-- ログイン状態の表示 -->
-    {% if current_user.is_authenticated %}
-    <div class="result">
-        <p>✅ ログイン中：<strong>{{ current_user.username }}</strong></p>
-        <a href="{{ url_for('logout') }}" class="btn">ログアウト</a>
     </div>
-    {% endif %}
-</div>
-{% endblock %}
+</body>
+</html>

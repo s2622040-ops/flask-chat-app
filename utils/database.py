@@ -1,46 +1,77 @@
-from models import db, Item
+from models import db, Message,Room
+from datetime import datetime
 
 # ===================================================
-# アイテム（サンプルデータ）の操作
+# チャットメッセージの操作
+# ===================================================
+
+def get_messages_by_room(room_id):
+    """特定の部屋のメッセージを古い順にすべて取得する"""
+    return Message.query.filter_by(room_id=room_id).order_by(Message.created_at.asc()).all()
+
+
+def create_message(room_id, user_id, content):
+    """新しいチャットメッセージを保存する"""
+    message = Message(
+        room_id=room_id,
+        user_id=user_id,
+        content=content,
+        created_at = datetime.now()
+    )
+    db.session.add(message)
+    db.session.commit()
+    return message
+
+
+# ===================================================
+# チャット部屋の操作
+# ===================================================
+
+def get_all_rooms():
+    """すべてのチャット部屋を取得する"""
+    return Room.query.all()
+
+
+def get_room_by_id(room_id):
+    """IDで特定の部屋の情報を取得する"""
+    return Room.query.get(room_id)
+
+# ===================================================
+# プロフィールの操作
 # ===================================================
 
 
-def get_all_items():
-    """全アイテムを取得する"""
-    return Item.query.all()
 
+def update_user_profile(user_id, name, hobby, school, location, role, oshi, comment, music):
+    """ユーザーのプロフィール情報を更新する"""
+    from models import User 
+    user = User.query.get(user_id)
+    if user:
+        user.name = name
+        user.hobby = hobby
+        user.school = school
+        user.location = location
+        user.role = role
+        user.oshi = oshi
+        user.comment = comment
+        user.music = music
+        db.session.commit()
+        return user
+    return None
 
-def get_item_by_id(item_id):
-    """IDでアイテムを1件取得する"""
-    return Item.query.get(item_id)
-
-
-def create_item(name, description=""):
-    """アイテムを新規作成する"""
-    item = Item(name=name, description=description)
-    db.session.add(item)
+def create_profile(user_id, hobby, school, location , role ,oshi , comment, music):
+    """新しくプロフィールデータを登録する"""
+    from models import Profile
+    new_profile = Profile(
+        user_id=user_id,
+        hobby=hobby,
+        school=school,
+        location=location,
+        role = role,
+        oshi = oshi,
+        comment = comment,
+        music = music
+        )
+    db.session.add(new_profile)
     db.session.commit()
-    return item
-
-
-def update_item(item_id, name=None, description=None):
-    """アイテムを更新する"""
-    item = get_item_by_id(item_id)
-    if item is None:
-        return None
-    if name is not None:
-        item.name = name
-    if description is not None:
-        item.description = description
-    db.session.commit()
-    return item
-
-
-def delete_item(item_id):
-    """アイテムを削除する"""
-    item = get_item_by_id(item_id)
-    if item is None:
-        return False
-    db.session.delete(item)
-    db.session.commit()
-    return True
+    return new_profile

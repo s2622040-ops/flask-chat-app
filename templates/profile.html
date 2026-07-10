@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プロフィール編集</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- プロフィール作成画面 -->
+<div class="profile-form">
+    <div class="header">
+        <h1>プロフィール作成・編集</h1>
+    </div>
+    <div>
+        <!-- アイコン -->
+        <div class="circle" style="display: flex; justify-content: center; align-items: center; overflow: hidden; background-color: transparent;">
+            <img src="{{ url_for('static', filename='images/' + (current_user.icon_file or 'default.jpg')) }}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <!-- プロフィール入力 -->
+        <div class="profile-box">
+            <form action="{{ url_for('profile_page') }}" method="post">
+                <p>名前<br>
+                <input type="text" name="name" placeholder="表示名（ニックネーム）" value="{{ current_user.name or '' }}" required>
+                </p>
+                <p>趣味<br>
+                <input type="text" name="hobby" placeholder="趣味" value="{{ current_user.hobby or '' }}">
+                </p>
+                <p>所属している学校<br>
+                <input type="text" name="school" placeholder="学校" value="{{ current_user.school or '' }}">
+                </p>
+                <p>住んでいる場所<br>
+                <input type="text" name="location" placeholder="例:東京都" value="{{ current_user.location or '' }}">
+                </p>
+                <p>自分の役割<br>
+                    <select name="role" class="role-select">
+                        <option value="" disabled {% if not current_user.role %}selected{% endif %}>選択してください</option>
+                        <option value="speaker" {% if current_user.role == 'speaker' %}selected{% endif %}>話し役(聞いてほしい！)</option>
+                        <option value="listener" {% if current_user.role == 'listener' %}selected{% endif %}>聞き役(話を聞きたい！)</option>
+                    </select>
+                </p>
+                <p>推し<br>
+                <input type="text" name="oshi" placeholder="推し" value="{{ current_user.oshi or '' }}">
+                </p>
+                <p>一言<br>
+                <textarea name="comment" placeholder="自己紹介を入力...">{{ current_user.comment or '' }}</textarea>
+                </p>
+                <p>好きな音楽<br>
+                <input type="text" name="music" placeholder="例:" value="{{ current_user.music or '' }}">
+                </p>
+                <!-- 保存ボタン -->
+                <button type="submit" class="button">保存</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

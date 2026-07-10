@@ -1,242 +1,998 @@
 /* ===================================================
-   リセット・基本設定
+   画面端の余白を消す(全ページ)
 =================================================== */
-* {
+
+body {
     margin: 0;
-    padding: 0;
+}
+/* ===================================================
+   プロフィール
+=================================================== */
+
+/* ヘッダー */
+.header { 
+    text-align: center;
+    margin-bottom: 20px;
+    background-color:#c6c6c6;
+    padding: 1%;
+}
+
+/* アイコン */
+.circle { 
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background-color: #ccc;
+    margin-top: 100px;
+    margin-bottom:60px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.profile-box {
+    text-align: center;
+    margin: 10px auto;
+    padding: 30px 20px;
+    width: 80%;
+    background-color: #c6c6c6;
+}
+
+input, textarea, select {
+    font-size: 16px;
+    padding: 3px 10px;
+    width: 60%;
+    margin-bottom: 10px;
+}
+
+.button {
+    font-size: 16px;
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin:0 0 0 80%;
+}
+
+/* =========================================
+   閲覧用プロフィール画面 (view_profile.html)
+========================================= */
+/* 背景色 */
+.view-profile-body {
+    background-color: #f0f2f5;
+}
+
+/* アイコンの枠と画像 */
+.view-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: transparent;
+}
+.view-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* プロフィール情報の白い箱 */
+.view-profile-box {
+    text-align: left;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 各項目の区切り線 */
+.view-profile-item {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* 一言コメントのグレーの箱 */
+.view-profile-comment {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    min-height: 60px;
+}
+
+/* 戻るボタンの配置とデザイン */
+.view-profile-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+.back-btn {
+    padding: 10px 30px;
+    background-color: #666;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+.back-btn:hover {
+    background-color: #555;
+}
+
+/* ===================================================
+   チャット画面
+=================================================== */
+.chat {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+.room_bar {
+    width: 30%;
+    padding: 20px;
+    background-color: #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.chat_box {
+    flex-grow: 1;
+    background-color: azure;
+    display: flex;
+    flex-direction: column;
+}
+
+.room_info {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.chat_messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message-container {
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.their-container {
+    justify-content: flex-start;
+}
+
+.my-container {
+    justify-content: flex-end;
+}
+
+.icon_chat {
+    width: 50px;
+    height: 50px;
+    background-color: #aaa;
+    border-radius: 50%;
+}
+
+.their_icon {
+    width: 50px;
+    height: 50px;
+    margin-right: 13px;
+    background-color: #aaa;
+    border-radius: 50%;
+}
+
+.my_icon {
+    width: 50px;
+    height: 50px;
+    margin-left: 13px;
+    background-color: #aaa;
+    border-radius: 50%;
+}
+
+.chat_info {
+    display:flex;
+    justify-content: space-between;
+    background-color: aqua;
+}
+
+.side {
+    display:flex;
+}
+
+.chat_bottom {
+    background-color: #3493ff;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.chat_bottom input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
     box-sizing: border-box;
 }
 
-body {
-    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
-    line-height: 1.6;
-}
-
-/* ===================================================
-   ナビゲーションバー
-=================================================== */
-nav {
-    background-color: #2c3e50;
-    padding: 12px 24px;
-    display: flex;
-    gap: 24px;
-}
-
-nav a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    transition: opacity 0.2s;
-}
-
-nav a:hover {
-    opacity: 0.7;
-}
-
-/* ===================================================
-   メインコンテンツ
-=================================================== */
-main {
-    padding: 40px 24px;
-}
-
-.container {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-h1 {
-    font-size: 28px;
-    margin-bottom: 8px;
-    color: #2c3e50;
-}
-
-h2 {
-    font-size: 20px;
-    margin: 24px 0 12px;
-    color: #34495e;
-}
-
-p {
-    margin-bottom: 16px;
-    color: #555;
-}
-
-/* ===================================================
-   カードグリッド
-=================================================== */
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-top: 24px;
-}
-
-.card {
-    background: #fff;
-    border-radius: 8px;
-    padding: 24px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-.card h2 {
-    font-size: 16px;
-    margin: 0 0 8px;
-}
-
-.card p {
-    font-size: 13px;
-    color: #777;
-    margin: 0;
-}
-
-/* ===================================================
-   フォーム
-=================================================== */
-form {
-    background: #fff;
-    padding: 24px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    margin-bottom: 24px;
-    max-width: 600px;
-}
-
-.form-group {
-    margin-bottom: 16px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 6px;
-    color: #444;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 14px;
-    transition: border-color 0.2s;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: #3498db;
-}
-
-/* ===================================================
-   ボタン
-=================================================== */
-.btn {
-    display: inline-block;
-    padding: 10px 24px;
-    background-color: #3498db;
-    color: #fff;
+.chat_bottom button {
+    padding: 10px 20px;
+    border-radius: 5px;
     border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: bold;
     cursor: pointer;
-    text-decoration: none;
+    white-space: nowrap;
+}
+
+.chat_bottom button:hover {
+    background-color: #1a75ff;
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+.message {
+    display: flex;
+    max-width: 70vw;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+.message p {
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.their-message {
+    justify-content: flex-start;
+}
+
+.their-message p {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+}
+
+.my-message {
+    justify-content: flex-end;
+}
+
+.my-message p {
+    background-color: #4CAF50;
+    color: black;
+}
+
+/* =========================================
+   左側の部屋一覧バー (room_bar)
+========================================= */
+.room_bar {
+    width: 250px; 
+    background-color: #f8f9fa; 
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 部屋作成ボタンのエリア */
+.room-bar-header {
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.create-room-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #3493ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
     transition: background-color 0.2s;
 }
-
-.btn:hover {
-    background-color: #2980b9;
+.create-room-btn:hover {
+    background-color: #2374d4;
 }
 
-.btn-danger {
-    background-color: #e74c3c;
-    padding: 6px 14px;
+/* 部屋のリスト */
+.room-list {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow-y: auto;
 }
 
-.btn-danger:hover {
-    background-color: #c0392b;
-}
-
-/* ===================================================
-   テーブル
-=================================================== */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-th {
-    background-color: #2c3e50;
-    color: #fff;
-    padding: 12px 16px;
-    text-align: left;
-    font-size: 14px;
-}
-
-td {
-    padding: 12px 16px;
+.room-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none; 
+    color: #333;
     border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+.room-item:hover {
+    background-color: #e9ecef;
+}
+
+/* ★ 今自分が開いている部屋だけ、青く光らせて強調する！ */
+.active-room {
+    background-color: #e0f0ff;
+    border-left: 4px solid #3493ff;
+}
+
+.room-item-text {
+    margin-left: 10px;
+}
+
+.room-item-name {
+    margin: 0;
+    font-weight: bold;
     font-size: 14px;
 }
 
-tr:last-child td {
+.room-item-theme {
+    margin: 0;
+    font-size: 12px;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* =========================================
+   左バー上部：自分のアイコンと部屋数
+========================================= */
+.room-bar-top {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;           
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd; 
+}
+
+/* 自分のステータスアイコン */
+.my-status-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #ccc; 
+    transition: transform 0.2s;
+}
+.my-status-icon:hover {
+    transform: scale(1.1);
+    border-color: #3493ff; 
+}
+
+/* 部屋数のバッジ */
+.room-count-badge {
+    background-color: #333;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 15px; 
+}
+
+/* =========================================
+   ハンバーガーメニューのデザイン
+========================================= */
+/* メニュー全体の枠（位置の基準になります） */
+.hamburger-menu {
+    position: relative;
+    display: inline-block;
+}
+
+/* ☰ ボタンのデザイン */
+.hamburger-btn {
+    background-color: white;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #333;
+    transition: background-color 0.2s;
+}
+.hamburger-btn:hover {
+    background-color: #f4f4f4;
+}
+
+/* 中身のメニュー枠 */
+.menu-content {
+    display: none; 
+    position: absolute;
+    right: 0; 
+    top: 40px; 
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15); 
+    border-radius: 8px;
+    z-index: 1000; 
+    overflow: hidden;
+}
+
+/* メニュー内のリンクのデザイン */
+.menu-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    border-bottom: 1px solid #eee; 
+}
+.menu-content a:hover {
+    background-color: #f8f9fa;
+}
+
+/* 一番下の線を消し、退出ボタンだけ赤色にする */
+.menu-content a:last-child {
     border-bottom: none;
 }
 
-tr:hover td {
-    background-color: #f9f9f9;
+/* ★ JavaScriptでこのクラスがついたら、メニューを表示する！ */
+.menu-content.show {
+    display: block;
 }
 
 /* ===================================================
-   結果表示・フラッシュメッセージ
+   チャット画面
 =================================================== */
-.result {
-    background: #eaf4fb;
-    border-left: 4px solid #3498db;
-    border-radius: 6px;
-    padding: 16px 20px;
-    margin-top: 24px;
+.message-container {
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px;
+    gap: 10px; 
 }
 
-.result pre {
-    font-size: 13px;
-    white-space: pre-wrap;
+/* メッセージと名前をまとめる枠 */
+.message-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+.my-wrapper { align-items: flex-end; }
+.their-wrapper { align-items: flex-start; }
+
+/* 名前のデザイン */
+.chat-user-name {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 2px;
 }
 
-.flash {
-    padding: 12px 20px;
-    border-radius: 6px;
-    margin: 12px 24px;
+/* アイコンのデザイン */
+.my_icon, .their_icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    background-color: #aaa;
+    margin: 0; 
+}
+/* =========================================
+   チャット画面：部屋の名前と制限時間
+========================================= */
+/* 部屋の名前のデザイン */
+.room-name {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0; /* （おまけ）pタグ特有の余分な隙間をなくして綺麗に揃える */
+}
+
+/* 制限時間のデザイン */
+.room-time {
+    margin-left: 15px;
+    color: #666;
     font-size: 14px;
+    margin-top: 5px; /* （おまけ）名前との縦の隙間を少し整える */
+}
+
+/* =========================================
+   チャットメッセージのデザイン
+========================================= */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+}
+
+/* 1つのメッセージのまとまり（アイコン＋名前＋吹き出し） */
+.chat-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* 自分のメッセージの場合は「右寄せ」＆「アイコンを右側」にする魔法 */
+.my-message {
+    flex-direction: row-reverse; 
+}
+.my-message .chat-name {
+    text-align: right;
+}
+
+/* アイコン画像をきれいな丸にする */
+.chat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s; 
+}
+.chat-icon:hover {
+    transform: scale(1.1); 
+}
+
+/* 名前の文字サイズと色 */
+.chat-name {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+/* 吹き出しのデザイン */
+.chat-bubble {
+    background-color: #f1f0f0;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+/* 自分の吹き出しはLINEのような緑色にする */
+.my-message .chat-bubble {
+    background-color: #85e249;
+    color: #111;
+}
+/* ===================================================
+   部屋作成画面
+=================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 60%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content input, .modal-content select {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.cancel-btn {
+    background-color: #ccc;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ===================================================
+   一致ゲーム画面
+=================================================== */
+
+.game {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+}
+
+.game_screen{
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #333;
+    background-color: aquamarine;
+}
+
+.topic {
+    background-color: #ffb74d;
+    padding:20px;
+    text-align: center;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.topic h2 {
+    margin: 0;
+    color: #333;
+}
+
+.topic-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.answer-list {
+    flex-grow: 1;
+    padding: 0 20px 20px 20px;
+    display: flex;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+.answer-box {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 20px 5px rgba(0, 0, 0, 0.1);
+}
+
+.status-ready {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 5px solid #4CAF50;
+}
+
+.status-thinking {
+    background-color: #fff3e0;
+    color: #e65100;
+    border-left: 5px solid #ff9800;
+}
+
+.answer {
+    flex-grow: 1;
+    background-color: aquamarine;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+.answer-bottom {
+    padding: 20px;
+    background-color: #7fffd4;
+}
+
+.answer-form {
+    display: flex;
+    gap: 10px;
+}
+
+.answer-form input {
+    flex-grow: 1;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.answer-form button {
+    padding: 15px 20px;
+    background-color: #ff5252;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.chat_screen{
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #3493ff;
+}
+
+.game_chat {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.game_text_box {
+    background-color: #3493ff;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.game_text_box input {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.game_text_box button {
+    padding: 10px 15px;
+    background-color: white;
+    color: #3493ff;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ===================================================
+   アンケート画面
+=================================================== */
+
+.survey-body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+}
+.survey-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.survey-title {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.survey-desc {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.survey-label {
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.star-ration input {
+    display: none;
+}
+
+.star-rating input[type="radio"] {
+    display: none !important;
+}
+
+.star-rating label {
+    font-size: 45px;
+    color: #ddd;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffcc00;
+}
+
+.survey-textarea {
+    width: 90%;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    border: 2px solid #eee;
+    font-size: 16px;
+    resize: none;
+    background: #fafafa;
+}
+
+.survey-textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.survey-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+    transition: 0.2s;
+}
+
+.survey-btn:hover {
+    background-color: #43a047;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+}
+
+.survey-box select, .survey-box textarea {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+.survey-box button {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* =========================================
+   ログイン・登録画面 (auth.html) のデザイン
+========================================= */
+.auth-body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    margin: 0;
+}
+
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    color: white;
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.flash-error { background-color: #ff5252; }
+.flash-success { background-color: #4CAF50; }
+
+.auth-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 40px;
+    width: 90%;
+    max-width: 700px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.auth-box {
+    flex: 1;
+    min-width: 250px;
+}
+
+.auth-divider {
+    width: 1px;
+    background-color: #ddd;
+}
+
+.login-title { color: #3493ff; margin-bottom: 20px; }
+.register-title { color: #4CAF50; margin-bottom: 20px; }
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.auth-btn {
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
     font-weight: bold;
 }
+.login-btn { background-color: #3493ff; }
+.register-btn { background-color: #4CAF50; }
 
-.flash.success {
-    background-color: #d4edda;
-    color: #155724;
-    border-left: 4px solid #28a745;
+/* =========================================
+   📱 スマホ対応（レスポンシブデザイン）
+========================================= */
+
+/* 普段（パソコン画面）はスマホ用ボタンを隠しておく */
+.mobile-room-btn {
+    display: none;
 }
 
-.flash.error {
-    background-color: #f8d7da;
-    color: #721c24;
-    border-left: 4px solid #e74c3c;
+@media (max-width: 768px) {
+    .mobile-room-btn {
+        display: block;
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1001; 
+        background-color: #3493ff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 30px; 
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+    }
+
+    .room_bar {
+        position: fixed;
+        left: -100%; 
+        top: 0;
+        height: 100vh; 
+        z-index: 1000;
+        transition: left 0.3s ease; 
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    }
+
+    .room_bar.is-active {
+        left: 0; 
+    }
+
+    .chat_box {
+        width: 100%;
+    }
 }

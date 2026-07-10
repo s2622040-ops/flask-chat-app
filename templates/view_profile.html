@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user.name }}さんのプロフィール</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="view-profile-body">
+<!-- 相手のプロフィール確認画面 -->
+<div class="profile-form">
+    <div class="header">
+        <h1>{{ user.name or 'ゲスト' }}さんのプロフィール</h1>
+    </div>
+    
+    <div>
+        <!-- 相手のアイコン -->
+        <div class="circle view-icon-wrapper">
+            <img src="{{ url_for('static', filename='images/' + (user.icon_file or 'default.jpg')) }}" class="view-icon-img" alt="User Icon">
+        </div>
+        <!-- 相手のプロフィール -->
+        <div class="profile-box view-profile-box">
+            <p class="view-profile-item"><strong>名前：</strong> {{ user.name or '未設定' }}</p>
+            <p class="view-profile-item"><strong>趣味：</strong> {{ user.hobby or '未設定' }}</p>
+            <p class="view-profile-item"><strong>学校：</strong> {{ user.school or '未設定' }}</p>
+            <p class="view-profile-item"><strong>住んでいる場所：</strong> {{ user.location or '未設定' }}</p>
+            <p class="view-profile-item">
+                <strong>役割：</strong> 
+                {% if user.role == 'speaker' %}話し役(聞いてほしい！){% elif user.role == 'listener' %}聞き役(話を聞きたい！){% else %}未設定{% endif %}
+            </p>
+            <p class="view-profile-item"><strong>推し：</strong> {{ user.oshi or '未設定' }}</p>
+            <p class="view-profile-item"><strong>好きな音楽：</strong> {{ user.music or '未設定' }}</p>
+            
+            <p><strong>一言：</strong></p>
+            <div class="view-profile-comment">
+                {{ user.comment or 'よろしくお願いします！' }}
+            </div>
+
+            <div class="view-profile-actions">
+                <!-- 戻るボタン -->
+                <button onclick="history.back()" class="back-btn">チャットに戻る</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

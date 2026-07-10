@@ -1,19 +1,16 @@
-# 仮想環境
-.venv/
-
-# Pythonキャッシュ
+# Python関連
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# 環境変数ファイル（APIキーなどの秘密情報）
-.env
+# 仮想環境（.venvを使っている場合）
+.venv/
+venv/
+env/
 
-# データベースファイル
-data/*.db
-
-# macOS用のシステムファイル
+# Macのシステムファイル
 .DS_Store
 
-# エディタの設定フォルダ
-.vscode/
-.idea/
+# データベースファイル（もしsqliteを使っている場合）
+instance/
+*.db

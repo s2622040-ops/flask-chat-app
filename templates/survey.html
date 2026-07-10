@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アンケート画面</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="survey-body">
+    <!-- アンケート画面 -->
+    <div class="survey-container">
+        <div class="survey-box">
+            <h2 class="survey-title">🎉 お疲れ様でした！</h2>
+            <p class="survey-desc">今回の相手との会話・ゲームはどうでしたか？</p>
+            
+            <form action="#" method="post">
+                <p class="survey-label">満足度を教えてください</p>
+                
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" required><label for="star1">★</label>
+                </div>
+
+                <p class="survey-label">相手へのメッセージや感想（任意）</p>
+                <textarea name="feedback" rows="4" class="survey-textarea" placeholder="例：とても楽しかったです！また遊びましょう！"></textarea>
+
+                <button type="submit" class="survey-btn">ホームに戻る</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

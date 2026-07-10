@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask テンプレート{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="chat">
+        <!-- チャット画面 -->
+        <button id="mobileRoomBtn" class="mobile-room-btn" onclick="toggleRoomBar()">☰ 部屋一覧</button>
+        <!-- 画面左のバー -->
+        <div class="room_bar">
+            <div class="room-bar-top">
+                <!-- マイアイコン -->
+                <a href="{{ url_for('profile_page') }}" title="プロフィールを編集">
+                    <img src="{{ url_for('static', filename='images/' + (current_user.icon_file or 'default.jpg')) }}"
+                        class="my-status-icon" alt="My Icon">
+                </a>
+                <!-- 部屋数 -->
+                <div class="room-count-badge">
+                    全 {{ all_rooms|length }} 部屋
+                </div>
+            </div>
+            <!-- 部屋リスト -->
+            <div class="room-list">
+                {% for r in all_rooms %}
+                <a href="{{ url_for('chat_room_detail', room_id=r.id) }}"
+                    class="room-item {% if room and r.id == room.id %}active-room{% endif %}">
+                    <div class="icon_chat"></div>
+                    <div class="room-item-text">
+                        <p class="room-item-name">{{ r.name }}</p>
+                        <p class="room-item-theme">{% if r.limit_minutes %}⏳ {{ r.limit_minutes }}分{% else %}⏳ なし{%
+                            endif %}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            <!-- 部屋作るボタン -->
+            <div class="room-bar-header">
+                <button onclick="openModal()" class="create-room-btn">＋ 新しい部屋を作る</button>
+            </div>
+        </div>
+        <!-- チャットボックス -->
+        <div class="chat_box">
+
+            {% if room %}
+            <div class="chat_info">
+                <div class="side">
+                    <!-- 部屋名 -->
+                    <p class="room-name">{{ room.name }}</p>
+                    <!-- 部屋の制限時間 -->
+                    <p class="room-time">
+                        {% if room.limit_minutes %}⏳ 制限時間: {{ room.limit_minutes }}分{% else %}⏳ 制限時間: なし{% endif %}
+                    </p>
+                </div>
+                <!-- メニュー -->
+                <div class="hamburger-menu">
+                    <button class="hamburger-btn" onclick="toggleMenu()">☰ メニュー</button>
+                    <div class="menu-content" id="dropdownMenu">
+                        <a href="#" onclick="openRoomDetailsModal()">ℹ️ 部屋の詳細確認</a>
+                        <a href="{{ url_for('profile_page') }}">👤 プロフィール編集</a>
+                        <a href="{{ url_for('survey_page') }}">📝 アンケート回答</a>
+                        <a href="{{ url_for('api_page') }}">🎮 一致ゲーム</a>
+                        <a href="{{ url_for('chat_rooms') }}" class="leave-room"
+                            onclick="return confirm('この部屋の表示を閉じますか？');">🚪 部屋を閉じる</a>
+                    </div>
+                </div>
+            </div>
+            <!-- チャット -->
+            <div class="chat_messages">
+                {% for message in messages %}
+                {% if message.user_id == current_user.id %}
+                <div class="message-container my-container">
+                    <div class="message-wrapper my-wrapper">
+                        <span class="chat-user-name">{{ message.user.name or message.user.username }}</span>
+                        <div class="message my-message">
+                            <p>{{ message.content }}</p>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('profile_page') }}">
+                        <img src="{{ url_for('static', filename='images/' + message.user.icon_file) }}" class="my_icon"
+                            alt="icon">
+                    </a>
+                </div>
+                {% else %}
+                <div class="message-container their-container">
+                    <a href="{{ url_for('view_profile', user_id=message.user_id) }}">
+                        <img src="{{ url_for('static', filename='images/' + message.user.icon_file) }}"
+                            class="their_icon" alt="icon">
+                    </a>
+                    <div class="message-wrapper their-wrapper">
+                        <span class="chat-user-name">{{ message.user.name or message.user.username }}</span>
+                        <div class="message their-message">
+                            <p>{{ message.content }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- テキストボックス -->
+            <form class="chat_bottom" action="{{ url_for('chat_room_detail', room_id=room.id) }}" method="post">
+                <input type="text" name="content" placeholder="メッセージを入力..." required>
+                <button type="submit">送信</button>
+            </form>
+
+            {% else %}
+            <!-- 部屋を閉じた場合 -->
+            <div
+                style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; color: #888; background-color: #f8f9fa;">
+                <div style="font-size: 60px; margin-bottom: 20px;">💬</div>
+                <h2 style="color: #555;">左のリストから部屋を選ぶか、</h2>
+                <h2 style="color: #555;">「＋ 新しい部屋を作る」から始めてください</h2>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+    <!-- 新しい部屋作成画面 -->
+    <div id="createRoomModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>新しい部屋を作る</h2>
+            <form action="{{ url_for('chat_rooms') }}" method="post">
+                <p>部屋の名前</p>
+                <input type="text" name="room_name" placeholder="例：雑談ルーム" required>
+                <p>制限時間</p>
+                <select name="limit_minutes" class="time-select">
+                    <option value="" disabled selected>選択してください</option>
+                    <option value="10">10分</option>
+                    <option value="30">30分</option>
+                    <option value="60">1時間</option>
+                    <option value="">制限時間なし</option>
+                </select>
+                <p>部屋の説明</p>
+                <textarea name="room_comment" placeholder="部屋の説明を入力..." rows="4"></textarea>
+                <div class="modal-buttons" style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <button type="button" class="cancel-btn" onclick="closeModal()">キャンセル</button>
+                    <button type="submit" class="submit-btn">作成</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if room %}
+    <!-- 部屋の詳細画面 -->
+    <div id="roomDetailsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>部屋の詳細</h2>
+            <p style="margin-top: 15px; font-size: 14px; color: #666;">部屋の名前</p>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">{{ room.name }}</p>
+            <p style="font-size: 14px; color: #666;">制限時間</p>
+            <p style="font-size: 16px; margin-bottom: 15px;">{% if room.limit_minutes %}{{ room.limit_minutes }}分{% else
+                %}なし{% endif %}</p>
+            <p style="font-size: 14px; color: #666;">部屋の説明</p>
+            <div
+                style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; min-height: 80px; margin-bottom: 20px; font-size: 14px;">
+                {{ room.comment or "この部屋に説明はありません。" }}
+            </div>
+            <div style="text-align: center;">
+                <button type="button" class="cancel-btn" onclick="closeRoomDetailsModal()"
+                    style="width: 100%; padding: 10px; background-color: #ddd; border: none; border-radius: 5px; cursor: pointer;">閉じる</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
